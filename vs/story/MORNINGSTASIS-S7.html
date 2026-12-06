@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title> A morning which remained in stasis. </title>
+        <link rel="icon" type="image/x-icon" href="../img/finale-s.png">
+        <link rel="stylesheet" href="../story.css">
+        <style>
+            @keyframes scroll {
+                0% {
+                    top: -100%;
+                    filter:brightness(50%);
+                }
+                90% {
+                    top: 205%;
+                    filter:brightness(300%);
+                }
+                100% {
+                    top: 205%;
+                    filter:brightness(150%);
+                }
+            }
+            @keyframes f {
+                0% {
+                    top: 205%;
+                    filter: blur(0px) saturate(100%) brightness(150%);
+                }
+                50% { filter: blur(16px) saturate(25%); }
+                60% { filter: blur(8px) saturate(12.5%); }
+                70% { filter: blur(16px) saturate(25%); }
+                80% { filter: blur(8px) saturate(12.5%); }
+                90% { filter: blur(4px) saturate(25%); }
+                100% {
+                    top: 0%;
+                    filter: blur(0px) saturate(100%) brightness(100%);
+                }
+            }
+            @keyframes textfade {
+                from {
+                    opacity: 0
+                }
+                to {
+                    opacity: 1
+                }
+            }
+
+            #finalverdict {
+                width: 100%;
+                height: 30%;
+                top: 70%;
+                left: 0%;
+                opacity: 0.75;
+                background-color:black;
+                text-align: center;
+            }
+            button {
+                background-color: black;
+                color: azure;
+                opacity:0.5;
+                text-align: center;
+                top: 100%;
+                width: 60%;
+                height: 15%;
+            }
+            .bg {
+                width: 100%;
+                left: 50%;
+                top: -100%;
+                animation: scroll 15s ease-in-out 0s normal forwards;
+            }
+            #line1 {
+                opacity: 0;
+                animation: textfade 0.5s ease-in-out 1s normal forwards;
+            }
+            #line2 {
+                opacity: 0;
+                animation: textfade 0.5s ease-in-out 3s normal forwards;
+            }
+            #line3 {
+                opacity: 0;
+                animation: textfade 0.5s ease-in-out 5s normal forwards;
+            }
+        </style>
+    </head>
+
+    <body>
+        <div>
+            <!-- <iframe name="galeria" src="../img/horizonofanamnesis.jpg" class="bg" id="scroller"></iframe> -->
+            <img name="galeria" src="../img/horizonofanamnesis.jpg" class="bg" id="scroller">
+        </div>
+
+        <div id="finalverdict">
+            <p class="narr">
+                <span id="line1">Light.</span><br><br>
+                <span id="line2">Bright, glorious light.</span><br><br>
+                <span id="line3">Shining down on the overgrown grass, the lush bushes and trees, the two girls.</span>
+            </p><br>
+
+            <button onclick="fah()" disabled="disabled">▾</button>
+        </div>
+
+        <script>
+            function fah() {
+                document.getElementById("scroller").style.animation = "f 5s ease-in-out normal forwards" ;
+                document.getElementById("line1").style.animation = "textfade 0.5s ease-in-out" ;
+                setTimeout(textswap, 250);
+            }
+            function textswap() {
+                document.getElementById("line1").innerHTML = "YO DOES THIS WORK?????" ;
+            }
+        </script>
+    </body>
+</html>
